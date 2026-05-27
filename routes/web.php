@@ -2,6 +2,44 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\IdeaController;
+use App\Http\Controllers\RegisteredUserController;
+use App\Http\Controllers\SessionsController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StepController;
+use App\Http\Controllers\IdeaImageController;
 
-Route::get('/', fn() => view('welcome'));
+Route::redirect('/', 'ideas');
+  
+Route::get('/ideas', [IdeaController::class, 'index'])
+    ->name('ideas.index')
+    ->middleware('auth');
+Route::get('/idea/{idea}', [IdeaController::class, 'show'])
+    ->name('ideas.show')
+    ->middleware('auth');
+Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy'])
+    ->name('ideas.destroy')
+    ->middleware('auth');
+Route::delete('/ideas/{idea}/image.', [IdeaImageController::class, 'destroy'])
+    ->name('ideas.image.destroy')
+    ->middleware('auth');
+Route::post('/idea', [IdeaController::class, 'store'])
+    ->name('ideas.store')
+    ->middleware('auth');
+Route::patch('/ideas/{idea}/update', [IdeaController::class, 'update'])
+    ->name('ideas.update')
+    ->middleware('auth');
+
+
+Route::patch('/steps/{step}', [StepController::class, 'update'])
+    ->name('step.update')
+    ->middleware('auth');
+    
+
+Route::get('/register', [RegisteredUserController::class, 'create'])->middleware('guest');
+Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('guest');
+ 
+Route::get('/login', [SessionsController::class, 'create'])->name('login')->middleware('guest');
+Route::post('/login', [SessionsController::class, 'store'])->middleware('guest');
+
+Route::post('/logout', [SessionsController::class, 'destroy'])->middleware('auth');

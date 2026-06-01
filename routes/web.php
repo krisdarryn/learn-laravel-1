@@ -9,7 +9,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StepController;
 use App\Http\Controllers\IdeaImageController;
 
-Route::redirect('/', 'ideas');
+
+Route::get('/', function(){
+    redirect('/ideas');
+});
+// Route::redirect('/', 'ideas');
   
 Route::get('/ideas', [IdeaController::class, 'index'])
     ->name('ideas.index')
